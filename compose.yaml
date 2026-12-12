@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: 'postgres:17'
+    environment:
+      - 'POSTGRES_DB=ticketdiary'
+      - 'POSTGRES_USER=ticketdiary'
+      # 로컬 개발 전용 기본값. 다른 환경에서는 환경 변수로 덮어쓴다.
+      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-ticketdiary}'
+    ports:
+      # 호스트 포트는 랜덤 매핑 (로컬 PostgreSQL과 충돌 방지). Boot가 매핑된 포트를 자동 인식한다.
+      - '5432'
