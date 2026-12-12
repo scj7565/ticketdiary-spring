@@ -6,13 +6,11 @@ import java.time.Clock;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.core.env.Environment;
 
-@Import(TestcontainersConfiguration.class)
-@SpringBootTest
-class TicketdiaryApplicationTests {
+import com.ticketdiary.support.IntegrationTestBase;
+
+class TicketdiaryApplicationTests extends IntegrationTestBase {
 
 	@Autowired
 	Environment env;

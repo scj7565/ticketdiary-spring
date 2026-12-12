@@ -7,17 +7,15 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
-// V1 마이그레이션이 만든 제약이 실제로 동작하는지 검증한다. (테스트 베이스 정리는 #6에서)
-@Import(TestcontainersConfiguration.class)
-@SpringBootTest
+import com.ticketdiary.support.IntegrationTestBase;
+
+// V1 마이그레이션이 만든 제약이 실제로 동작하는지 검증한다. 롤백으로 격리한다.
 @Transactional
-class FlywaySchemaTest {
+class FlywaySchemaTest extends IntegrationTestBase {
 
 	@Autowired
 	JdbcTemplate jdbc;

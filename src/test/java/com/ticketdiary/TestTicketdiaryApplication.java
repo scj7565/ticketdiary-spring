@@ -1,5 +1,7 @@
 package com.ticketdiary;
 
+import com.ticketdiary.support.TestcontainersConfiguration;
+
 import org.springframework.boot.SpringApplication;
 
 public class TestTicketdiaryApplication {
