@@ -16,7 +16,8 @@ PR(대상 main)과 main push마다 `./gradlew build`(컴파일 + 테스트)를 �
 | 항목 | 값 |
 | --- | --- |
 | 첫 성공 실행 시간 (Gradle 캐시 없음) | 1분 13초 |
-| 캐시가 있을 때 실행 시간 | 미측정 |
-| 실행되는 테스트 수 | 21개 (당시 기준, 로컬 `./gradlew build`에서 확인) |
+| 이후 실행 시간 (PR #1, `CI #3`) | 1분 32초 |
+| main 머지 후 캐시가 있을 때 실행 시간 | 미측정 |
+| 실행되는 테스트 수 | 21개 (`CI #2` 당시, 로컬 `./gradlew build`에서 확인) |
 
-측정 조건: GitHub Actions `ubuntu-latest`, Temurin 21.
+측정 조건: GitHub Actions `ubuntu-latest`, Temurin 21. `CI #3`은 `CI #2`와 커밋 내용(테스트 수)이 달라 두 값을 직접 비교할 수 없다. `setup-gradle`은 기본적으로 기본 브랜치에서만 캐시를 저장하므로, 캐시 효과는 main 머지 후 실행으로 확인한다.
